@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../services/api_client.dart';
 import '../state/auth_service.dart';
 import '../theme.dart';
 
@@ -37,7 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _loading = false);
     if (!ok) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('И-мэйл эсвэл нууц үг буруу')),
+        SnackBar(content: Text(auth.lastError ?? 'И-мэйл эсвэл нууц үг буруу')),
       );
     }
   }
@@ -169,6 +170,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   )
                 : const Text('Нэвтрэх'),
           ),
+          if (_loading && api.enabled) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Сервертэй холбогдож байна. Үнэгүй сервер унтсан бол '
+              '1 минут хүртэл хүлээнэ.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
     );

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'data/places.dart';
 import 'models/place.dart';
+import 'screens/admin_logs_screen.dart';
 import 'screens/add_place_screen.dart';
 import 'screens/change_password_screen.dart';
 import 'screens/detail_screen.dart';
@@ -105,6 +106,11 @@ final router = GoRouter(
     GoRoute(
       path: '/settings',
       builder: (context, state) => const SettingsScreen(),
+    ),
+    GoRoute(
+      path: '/admin/logs',
+      redirect: (context, state) => auth.isAdmin ? null : '/settings',
+      builder: (context, state) => const AdminLogsScreen(),
     ),
     GoRoute(
       path: '/settings/password',

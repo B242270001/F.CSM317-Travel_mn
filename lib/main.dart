@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 
+import 'config.dart';
 import 'db/app_db.dart';
 import 'router.dart';
+import 'services/api_client.dart';
 import 'state/store.dart';
+import 'state/sync.dart';
 import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppDb.init(); // локал өгөгдлийн сан
   loadState(); // дуртай, үнэлгээ, аялал, нэмсэн газруудыг сэргээнэ
+  api.baseUrl = apiBaseUrl; // сервер (MongoDB) — нэвтэрсний дараа синхрончилно
+  initSync();
   runApp(const TravelApp());
 }
 

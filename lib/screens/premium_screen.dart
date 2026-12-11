@@ -1,14 +1,16 @@
 // lib/screens/premium_screen.dart
 import 'package:flutter/material.dart';
 
+import '../services/api_client.dart';
 import '../state/subscription.dart';
+import '../widgets/payment_sheet.dart';
 import '../widgets/premium_gate.dart';
 
 /// «Premium»: төлбөртэй захиалга. Багц, төлбөрийн хэрэгсэл сонгож төлнө;
 /// идэвхтэй бол хугацаа, цуцлах товч харагдана.
 ///
-/// Анхаар: сургалтын хувилбарт төлбөрийг дуурайлгасан — бодит мөнгө
-/// шилжихгүй.
+/// Төлбөрийг сервер (MongoDB) баталгаажуулна: нэхэмжлэх → QR → төлөлт.
+/// Сургалтын хувилбарт банкны алхам туршилтын горимоор ажиллана.
 class PremiumScreen extends StatefulWidget {
   const PremiumScreen({super.key});
 
@@ -22,7 +24,11 @@ class _PremiumScreenState extends State<PremiumScreen> {
   bool _paying = false;
 
   static const _benefits = [
-    (Icons.route, 'Бүх Premium маршрут', 'Говь, Хөвсгөл, Баруун хязгаарын маршрутууд'),
+    (
+      Icons.route,
+      'Бүх Premium маршрут',
+      'Говь, Хөвсгөл, Баруун хязгаарын маршрутууд',
+    ),
     (
       Icons.download_for_offline,
       'Хязгааргүй офлайн газрын зураг',
@@ -41,14 +47,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
   ];
 
   Future<void> _pay() async {
+    if (api.enabled) return _payWithServer();
     final ok = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Төлбөр баталгаажуулах'),
         content: Text(
           '${_plan.label} багц · ${formatPrice(_plan.price)}\n'
-          'Төлбөрийн хэрэгсэл: ${_method.label}\n\n'
-          'Сургалтын хувилбар: бодит төлбөр хийгдэхгүй.',
+          'Төлбөрийн хэрэгсэл: ${_method.label}',
         ),
         actions: [
           TextButton(
@@ -67,10 +73,31 @@ class _PremiumScreenState extends State<PremiumScreen> {
     await subscription.purchase(_plan, _method);
     if (!mounted) return;
     setState(() => _paying = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Premium амжилттай идэвхжлээ!')),
-    );
+    _paidMessage();
   }
+
+  /// Сервертэй горим: нэхэмжлэх үүсгэж, QR-тэй төлбөрийн цонх нээнэ.
+  Future<void> _payWithServer() async {
+    setState(() => _paying = true);
+    try {
+      final invoice = await subscription.createInvoice(_plan, _method);
+      if (!mounted) return;
+      final paid = await showPaymentSheet(context, invoice);
+      if (paid && mounted) _paidMessage();
+    } on ApiException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.message)));
+      }
+    } finally {
+      if (mounted) setState(() => _paying = false);
+    }
+  }
+
+  void _paidMessage() => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(const SnackBar(content: Text('Premium амжилттай идэвхжлээ!')));
 
   Future<void> _cancel() async {
     final ok = await showDialog<bool>(
@@ -90,7 +117,16 @@ class _PremiumScreenState extends State<PremiumScreen> {
         ],
       ),
     );
-    if (ok == true) await subscription.cancel();
+    if (ok != true) return;
+    try {
+      await subscription.cancel();
+    } on ApiException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.message)));
+      }
+    }
   }
 
   @override
@@ -222,8 +258,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
               ],
               const SizedBox(height: 8),
               Text(
-                'Сургалтын хувилбар: төлбөрийг дуурайлгасан бөгөөд бодит '
-                'мөнгө шилжихгүй.',
+                'Төлбөрийг сервер баталгаажуулна. Сургалтын хувилбарт банк '
+                'туршилтын горимоор ажиллах тул бодит мөнгө шилжихгүй.',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
