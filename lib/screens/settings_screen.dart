@@ -72,6 +72,14 @@ class SettingsScreen extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/offline'),
           ),
+          if (auth.isAdmin)
+            ListTile(
+              leading: const Icon(Icons.manage_search),
+              title: const Text('Үйлдлийн түүх (админ)'),
+              subtitle: const Text('Хэрэглэгчдийн үйлдэл, төлбөрийн лог'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/admin/logs'),
+            ),
           ListTile(
             leading: const Icon(Icons.lock_reset),
             title: const Text('Нууц үг солих'),

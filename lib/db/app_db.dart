@@ -17,6 +17,9 @@ import 'package:hive_flutter/hive_flutter.dart';
 /// • subscriptions  — Premium захиалга: и-мэйл → {plan, method, expires}
 /// • roadMarks      — замын тэмдэглэгээ: [{routeId, type, note, lat, lng}]
 /// • placeOrder     — газруудын хэрэглэгчийн өөрийн дараалал (id-ууд)
+///
+/// Сервертэй горимд [syncedKeys] нь нэвтэрсэн хэрэглэгчийн MongoDB дахь
+/// өгөгдлийн локал хуулбар (кэш) болно — lib/state/sync.dart.
 class AppDb {
   const AppDb._();
 
@@ -44,9 +47,31 @@ class AppDb {
 
   static dynamic read(String key) => _box?.get(key);
 
+  /// Хэрэглэгч бүрийн серверт (MongoDB) хадгалагдах түлхүүрүүд. Бусад нь
+  /// (офлайн бүс, захиалга ...) зөвхөн энэ төхөөрөмжид хамаарна.
+  static const syncedKeys = {
+    'favorites',
+    'favoriteRoutes',
+    'ratings',
+    'userPlaces',
+    'trip',
+    'roadMarks',
+    'placeOrder',
+    'wifiOnly',
+  };
+
+  /// Хадгалах бүрт дуудагдана — sync.dart үүгээр сервер рүү илгээнэ.
+  static void Function(String key, dynamic value)? onWrite;
+
   /// Сан нээгдээгүй бол (жишээ нь widget тест) чимээгүй алгасна.
-  static Future<void> write(String key, dynamic value) async {
+  /// [sync] false бол серверээс ирсэн өгөгдлийг буцааж илгээхгүй.
+  static Future<void> write(
+    String key,
+    dynamic value, {
+    bool sync = true,
+  }) async {
     await _box?.put(key, value);
+    if (sync && syncedKeys.contains(key)) onWrite?.call(key, value);
   }
 
   static Future<void> delete(String key) async {

@@ -16,3 +16,11 @@ bool get cameraSupported =>
     !kIsWeb &&
     (defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.iOS);
+
+/// Travel MN API (Render + MongoDB Atlas). Өөр сервер ашиглах бол:
+/// `flutter run --dart-define=API_URL=http://localhost:3000`
+/// Хоосон утга өгвөл сервергүй, локал (Hive) горимоор ажиллана.
+const apiBaseUrl = String.fromEnvironment(
+  'API_URL',
+  defaultValue: 'https://travel-mn-api.onrender.com',
+);
