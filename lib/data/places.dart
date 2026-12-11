@@ -403,7 +403,7 @@ final places = <Place>[
     id: 'uran-togoo',
     name: 'Уран тогоо',
     region: 'Булган аймаг',
-    image: '',
+    image: 'assets/images/uran-togoo.jpg',
     description:
         'Уран тогоо нь Булган аймгийн нутагт орших унтарсан галт уул '
         'бөгөөд Уран тогоо-Тулга уулын байгалийн дурсгалт газарт '
@@ -440,7 +440,7 @@ final places = <Place>[
     id: 'manzushir',
     name: 'Манзушир хийд',
     region: 'Төв аймаг',
-    image: '',
+    image: 'assets/images/manzushir.jpg',
     description:
         'Манзушир хийд нь Богд хан уулын өвөр хэсэгт, Зуунмод хотын '
         'ойролцоо орших XVIII зууны хийдийн туурь юм. 1930-аад оны '
@@ -460,7 +460,7 @@ final places = <Place>[
     id: 'khukh-nuur',
     name: 'Хар зүрхний Хөх нуур',
     region: 'Хэнтий аймаг',
-    image: '',
+    image: 'assets/images/khukh-nuur.jpg',
     description:
         'Хар зүрхний Хөх нуур нь Хэнтий аймгийн нутагт, Хэнтийн '
         'нурууны бэлд орших жижиг уулын нуур юм. Монголын нууц '
@@ -496,7 +496,7 @@ final places = <Place>[
     id: 'burkhan-khaldun',
     name: 'Бурхан Халдун уул',
     region: 'Хэнтий аймаг',
-    image: '',
+    image: 'assets/images/burkhan-khaldun.jpg',
     description:
         'Бурхан Халдун нь Хэнтийн нуруунд орших, Монголчуудын '
         'эртнээс тахин шүтэж ирсэн ариун уул юм. Хан Хэнтийн дархан '
@@ -515,7 +515,7 @@ final places = <Place>[
     id: 'kherlen-bar-khot',
     name: 'Хэрлэн Бар хот',
     region: 'Дорнод аймаг',
-    image: '',
+    image: 'assets/images/kherlen-bar-khot.jpg',
     description:
         'Хэрлэн Бар хот нь Дорнод аймгийн нутагт, Хэрлэн голын '
         'ойролцоо орших эртний хотын туурь юм. Тоосгон суврагын '
@@ -533,7 +533,7 @@ final places = <Place>[
     id: 'shiliin-bogd',
     name: 'Шилийн Богд уул',
     region: 'Сүхбаатар аймаг',
-    image: '',
+    image: 'assets/images/shiliin-bogd.jpg',
     description:
         'Шилийн Богд нь Сүхбаатар аймгийн Дарьганга орчмын тал '
         'хээрт дунд нь өргөгдөн харагдах унтарсан галт уул бөгөөд '
@@ -552,7 +552,7 @@ final places = <Place>[
     id: 'ganga-nuur',
     name: 'Ганга нуур',
     region: 'Сүхбаатар аймаг',
-    image: '',
+    image: 'assets/images/ganga-nuur.jpg',
     description:
         'Ганга нуур нь Сүхбаатар аймгийн Дарьганга сумын нутагт, '
         'элсэн манхан ба тал хээрийн заагт орших жижиг нуур юм. '

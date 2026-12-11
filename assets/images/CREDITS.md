@@ -23,3 +23,17 @@
 | ongi02.jpg | Ongii Monastery 02.jpg | Bernard Gagnon | CC0 | https://commons.wikimedia.org/wiki/File:Ongii_Monastery_02.jpg |
 | tsenkher.jpg | Hotel Camp Shiveet Mankhan 01.jpg | Bernard Gagnon | CC0 | https://commons.wikimedia.org/wiki/File:Hotel_Camp_Shiveet_Mankhan_01.jpg |
 | tsenkher02.jpg | Camp in Mongolia Arkhangai Tsenkher.jpg | Namuunbaigali.U | CC0 | https://commons.wikimedia.org/wiki/File:Camp_in_Mongolia_Arkhangai_Tsenkher.jpg |
+
+## Багийн цуглуулсан зургууд
+
+Доорх зургуудыг баг интернэтээс цуглуулж, сургалтын зорилгоор ашигласан. Зохиогчийн эрх эх зохиогчид хадгалагдана; зурган дээр зохиогчийн тэмдэглэгээ байгаа бол түүнийг хэвээр үлдээсэн.
+
+| Файл | Зохиогч / эх сурвалж |
+|---|---|
+| uran-togoo.jpg | Тодорхойгүй |
+| manzushir.jpg | Тодорхойгүй |
+| khukh-nuur.jpg | Тодорхойгүй |
+| burkhan-khaldun.jpg | Тодорхойгүй |
+| kherlen-bar-khot.jpg | Тодорхойгүй |
+| shiliin-bogd.jpg | Эрдэнэбулган (fb.com/ErdenebulganPhotographer) |
+| ganga-nuur.jpg | Зураглаач Х.Бөхтулга |
