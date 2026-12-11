@@ -1,0 +1,52 @@
+# Flutter вэб хувилбарыг GitHub Pages руу байршуулна.
+# main branch-д өөрчлөлт орох бүрт (pull request нэгтгэгдэхэд) автоматаар ажиллана.
+# Хаяг: https://b242270001.github.io/F.CSM317-Travel_mn/
+name: Deploy web to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions табаас гараар ажиллуулах
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.5 # локал орчинтой ижил хувилбар
+          cache: true
+
+      - run: flutter pub get
+
+      # Тест унавал байршуулахгүй
+      - run: flutter test
+
+      # Сайт https://<user>.github.io/<repo>/ дэд замаар нээгддэг тул base-href заана
+      - run: flutter build web --release --base-href /F.CSM317-Travel_mn/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

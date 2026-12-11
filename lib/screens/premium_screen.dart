@@ -22,7 +22,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   bool _paying = false;
 
   static const _benefits = [
-    (Icons.route, 'Бүх Premium маршрут', 'Говь, Хөвсгөлийн бэлэн маршрутууд'),
+    (Icons.route, 'Бүх Premium маршрут', 'Говь, Хөвсгөл, Баруун хязгаарын маршрутууд'),
     (
       Icons.download_for_offline,
       'Хязгааргүй офлайн газрын зураг',

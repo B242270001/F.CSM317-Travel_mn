@@ -19,7 +19,7 @@ class TravelApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const seed = appSeed;
     return MaterialApp.router(
-      title: 'TRAVEL APP',
+      title: 'Travel MN',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: seed),

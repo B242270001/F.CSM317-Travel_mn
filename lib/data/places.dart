@@ -260,14 +260,15 @@ final places = <Place>[
     longitude: 92.7000,
   ),
   // ---- Нэмэлт газрууд. Маршрутын зогсоолтой ижил координаттай тул маршрутын
-  // газрын зураг дээр дарахад дэлгэрэнгүй нь нээгдэнэ. Зураг хараахан
-  // ороогүй (image: ''): assets/images/<id>.png, <id>02.png файлыг нэмээд
-  // image, extraImages-ийг бөглөнө. ----
+  // газрын зураг дээр дарахад дэлгэрэнгүй нь нээгдэнэ. Зургууд нь Wikimedia
+  // Commons-оос (assets/images/CREDITS.md). Зураггүй (image: '') газарт
+  // апп орлуулах дүрс харуулна. ----
   const Place(
     id: 'bayanzag',
     name: 'Баянзаг (Улаан эрэг)',
     region: 'Өмнөговь аймаг',
-    image: '',
+    image: 'assets/images/bayanzag.jpg',
+    extraImages: ['assets/images/bayanzag02.jpg'],
     description:
         'Баянзаг нь Өмнөговь аймгийн Булган сумын нутагт орших, нар '
         'жаргах үед улаан шаргал туяагаар гэрэлтдэг элсэн чулуун хавцал юм. '
@@ -286,7 +287,8 @@ final places = <Place>[
     id: 'ongi',
     name: 'Онгийн хийд',
     region: 'Дундговь аймаг',
-    image: '',
+    image: 'assets/images/ongi.jpg',
+    extraImages: ['assets/images/ongi02.jpg'],
     description:
         'Онгийн хийд нь Дундговь аймгийн Сайхан-Овоо сумын нутагт, '
         'Онги голын хоёр эрэгт байрласан хийдийн цогцолбор байсан. '
@@ -304,7 +306,8 @@ final places = <Place>[
     id: 'elsen-tasarkhai',
     name: 'Элсэн тасархай',
     region: 'Булган, Өвөрхангай аймаг',
-    image: '',
+    image: 'assets/images/elsen-tasarkhai.jpg',
+    extraImages: ['assets/images/elsen-tasarkhai02.jpg'],
     description:
         'Элсэн тасархай буюу Монгол элс нь Хөгнө Тарнын байгалийн '
         'цогцолборт газрын нутагт, Улаанбаатараас Хархорин явах замд '
@@ -323,7 +326,8 @@ final places = <Place>[
     id: 'erdene-zuu',
     name: 'Эрдэнэ зуу хийд',
     region: 'Өвөрхангай аймаг',
-    image: '',
+    image: 'assets/images/erdene-zuu.jpg',
+    extraImages: ['assets/images/erdene-zuu02.jpg'],
     description:
         'Эрдэнэ зуу нь Өвөрхангай аймгийн Хархорин суманд, эртний '
         'Хархорум хотын туурийн дэргэд 1585 онд Абтай сайн хааны '
@@ -342,7 +346,8 @@ final places = <Place>[
     id: 'tsenkher',
     name: 'Цэнхэрийн халуун рашаан',
     region: 'Архангай аймаг',
-    image: '',
+    image: 'assets/images/tsenkher.jpg',
+    extraImages: ['assets/images/tsenkher02.jpg'],
     description:
         'Цэнхэрийн халуун рашаан нь Архангай аймгийн Цэнхэр сумын нутагт, '
         'ойтой уулын хөндийд оршдог. Газрын гүнээс гарах халуун '
@@ -360,7 +365,8 @@ final places = <Place>[
     id: 'khatgal',
     name: 'Хатгал',
     region: 'Хөвсгөл аймаг',
-    image: '',
+    image: 'assets/images/khatgal.jpg',
+    extraImages: ['assets/images/khatgal02.jpg'],
     description:
         'Хатгал нь Хөвсгөл нуурын өмнөд захад орших суурин бөгөөд '
         'нуур руу очих гол хаалга юм. Эндээс Эгийн гол эх авч урсдаг. '
@@ -378,7 +384,8 @@ final places = <Place>[
     id: 'amarbayasgalant',
     name: 'Амарбаясгалант хийд',
     region: 'Сэлэнгэ аймаг',
-    image: '',
+    image: 'assets/images/amarbayasgalant.jpg',
+    extraImages: ['assets/images/amarbayasgalant02.jpg'],
     description:
         'Амарбаясгалант хийд нь Сэлэнгэ аймгийн Баруунбүрэн сумын нутагт, '
         'Ивэн голын хөндийд орших бөгөөд XVIII зууны эхэн үед Өндөр '
@@ -414,7 +421,8 @@ final places = <Place>[
     id: 'chinggis-statue',
     name: 'Чингис хааны морьт хөшөө',
     region: 'Төв аймаг',
-    image: '',
+    image: 'assets/images/chinggis-statue.jpg',
+    extraImages: ['assets/images/chinggis-statue02.jpg'],
     description:
         'Чингис хааны морьт хөшөө нь Төв аймгийн Эрдэнэ сумын нутаг, '
         'Цонжин болдог хэмээх газарт байрлах, ган бүрээстэй асар том '
@@ -470,7 +478,7 @@ final places = <Place>[
     id: 'deluun-boldog',
     name: 'Дэлүүн болдог',
     region: 'Хэнтий аймаг',
-    image: '',
+    image: 'assets/images/deluun-boldog.jpg',
     description:
         'Дэлүүн болдог нь Хэнтий аймгийн Дадал сумын нутагт, Онон '
         'голын хөндийд орших газар бөгөөд Чингис хааны төрсөн газар '
@@ -561,7 +569,8 @@ final places = <Place>[
     id: 'buir-nuur',
     name: 'Буйр нуур',
     region: 'Дорнод аймаг',
-    image: '',
+    image: 'assets/images/buir-nuur.jpg',
+    extraImages: ['assets/images/buir-nuur02.jpg'],
     description:
         'Буйр нуур нь Дорнод аймгийн зүүн хязгаарт, хилийн дагуу '
         'орших том цэнгэг уст нуур юм. Халх гол цутгаж, Орчуун гол '
